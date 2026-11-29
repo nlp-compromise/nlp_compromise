@@ -42,7 +42,7 @@ the process when experimenting with model changes.
 | `match` | A match-syntax string describing the phrase |
 | `group` | Zero-based bracketed capture to change; omit to change the full match |
 | `tag` | Tag or tags to apply to the selected terms |
-| `unTag` | Tag to remove from the selected terms, after `tag` |
+| `unTag` | Tag or array of tags to remove from the selected terms, after `tag` |
 | `reason` | Short identifier included in tagging diagnostics |
 | `notIf` | Reject when this pattern occurs anywhere inside the full matched span, before selecting `group` |
 | `ifNo` | Word/tag cache key, or array of keys, used to reject indexed candidates when present anywhere in the current clause or sentence |
