@@ -88,3 +88,19 @@ test('settle-neighbour :', function (t) {
   t.deepEqual(res.out('array'), ['two three', 'four five'], here + 'neighbour')
   t.end()
 })
+
+test('pointer-union-chain :', function (t) {
+  const doc = nlp('one two three four five six seven')
+  const sides = doc.match('(one two|four five)')
+  const middle = doc.match('two three four')
+
+  let res = sides.union(middle)
+  t.deepEqual(res.out('array'), ['one two three four five'], here + 'chain-forward')
+
+  res = middle.union(sides)
+  t.deepEqual(res.out('array'), ['one two three four five'], here + 'chain-reverse')
+
+  res = sides.concat(doc.match('six seven')).union(middle)
+  t.deepEqual(res.out('array'), ['one two three four five', 'six seven'], here + 'chain-neighbour')
+  t.end()
+})
