@@ -121,7 +121,7 @@ _(available on every View)_
 - **`.text(options?)`** — return the document as text
 - **`.json(options?)`** — pull out desired metadata from the document
 - **`.debug()`** — pretty-print the current document and its tags
-- **`.out(format?)`** — some named output formats
+- **`.out(format?)`** — return the document in a named or custom format
 - **`.html(toHighlight)`** — produce an html string
 - **`.wrap(matches)`** — produce an html string
 
