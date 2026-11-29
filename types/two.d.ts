@@ -11,8 +11,10 @@ declare namespace nlp {
   /** scan through text with minimal analysis */
   export function lazy(text: string, match?: string): View
   /** mix in a compromise-plugin */
+  export function plugin<P extends TypedPlugin<object>>(plugin: P): Extending<P, {}>
   export function plugin(plugin: Plugin): any
   /** mix-in a compromise plugin */
+  export function extend<P extends TypedPlugin<object>>(plugin: P): Extending<P, {}>
   export function extend(plugin: Plugin): any
   /** turn a match-string into json */
   export function parseMatch(match: string, opts?: matchOptions): object[]
@@ -39,7 +41,26 @@ declare namespace nlp {
   /** add words to the autoFill dictionary */
   export function typeahead(words: Lexicon): any
   /** export internal methods for plugins */
-  export interface TypedPlugin<Methods extends object> extends Plugin { methods: Methods }
+  export interface TypedPlugin<Methods extends object> extends Plugin {
+    methods: Methods
+    /** type-only: the View methods this plugin adds */
+    readonly __viewMethods?: Methods
+  }
+  /** what plugin() returns: typed for a declared TypedPlugin, any otherwise (a later plugin's methods replace same-named ones) */
+  export type Extending<P extends TypedPlugin<object>, Methods extends object> = 0 extends (1 & P) ? any
+    : '__viewMethods' extends keyof P
+      ? Extended<Omit<Methods, keyof P['methods']> & P['methods']>
+      : any
+  /** compromise extended with typed plugin methods */
+  export type Extended<Methods extends object> = Omit<typeof nlp, 'plugin' | 'extend' | 'tokenize' | 'lazy'> & {
+    (text: string, lexicon?: Lexicon): View & Methods
+    tokenize(text: string, lexicon?: Lexicon): View & Methods
+    lazy(text: string, match?: string): View & Methods
+    plugin<P extends TypedPlugin<object>>(plugin: P): Extending<P, Methods>
+    plugin(plugin: Plugin): any
+    extend<P extends TypedPlugin<object>>(plugin: P): Extending<P, Methods>
+    extend(plugin: Plugin): any
+  }
 }
 
 export default nlp

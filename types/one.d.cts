@@ -3,6 +3,8 @@ import type esmNlp from './one.d.ts' with { 'resolution-mode': 'import' }
 declare const nlp: typeof esmNlp
 declare namespace nlp {
   export type TypedPlugin<Methods extends object> = esmNlp.TypedPlugin<Methods>
+  export type Extending<P extends esmNlp.TypedPlugin<object>, Methods extends object> = esmNlp.Extending<P, Methods>
+  export type Extended<Methods extends object> = esmNlp.Extended<Methods>
 }
 
 export = nlp
