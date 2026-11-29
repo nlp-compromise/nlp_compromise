@@ -5,8 +5,8 @@ import { getMinLength } from '../../../match/methods/match/_lib.js'
 
 // extract the clear needs for an individual match token
 const getTokenNeeds = function (reg) {
-  // negatives can't be cached
-  if (reg.optional === true || reg.negative === true) {
+  // negatives can't be cached, and a ~fuzzy~ word may be spelled differently
+  if (reg.optional === true || reg.negative === true || reg.fuzzy === true) {
     return null
   }
   if (reg.tag) {
@@ -52,28 +52,34 @@ const getNeeds = function (regs) {
   return needs.filter(str => str)
 }
 
+// the words or tags that show one side of an OR may be present
+const getSideWants = function (side) {
+  return side.flatMap(reg => {
+    // a nested '{root}'
+    if (reg.fastOr && !reg.optional && !reg.negative) {
+      return Array.from(reg.fastOr)
+    }
+    return getTokenNeeds(reg) || []
+  })
+}
+
 const getWants = function (regs) {
   const wants = []
   let count = 0
   regs.forEach(reg => {
-    if (reg.operator === 'or' && !reg.optional && !reg.negative) {
+    if (reg.operator === 'or' && !reg.optional && !reg.negative && !reg.fuzzy) {
       // add fast-or terms
-      if (reg.fastOr) {
-        Array.from(reg.fastOr).forEach(w => {
-          wants.push(w)
-        })
-      }
+      let found = Array.from(reg.fastOr || [])
       // add slow-or
       if (reg.choices) {
-        reg.choices.forEach(rs => {
-          rs.forEach(r => {
-            const n = getTokenNeeds(r)
-            if (n) {
-              wants.push(n)
-            }
-          })
-        })
+        const sides = reg.choices.map(getSideWants)
+        // a side like '(.|foo)' or '(@isTitleCase|foo)' can match without a hint
+        if (sides.some(side => side.length === 0)) {
+          return
+        }
+        found = found.concat(sides.flat())
       }
+      wants.push(...found)
       count += 1
     }
   })

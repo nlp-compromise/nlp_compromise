@@ -6,6 +6,7 @@ const startQuote =
 const endQuote = /([\u0022\uFF02\u0027\u201D\u2019\u00BB\u203A\u2032\u2033\u2034\u301E\u00B4])/
 
 const hasHyphen = /^[-–—]$/
+const innerHyphen = /\p{L}[-–—]\p{L}/u // an unsplit prefix, like 're-do'
 const hasDash = / [-–—]{1,3} /
 
 /** search the term's 'post' punctuation  */
@@ -33,7 +34,7 @@ const methods = {
   /** is there a slash '/' in term word? */
   hasSlash: term => /\//.test(term.text),
   /** a hyphen connects two words like-term */
-  hasHyphen: term => hasHyphen.test(term.post) || hasHyphen.test(term.pre),
+  hasHyphen: term => hasHyphen.test(term.post) || hasHyphen.test(term.pre) || innerHyphen.test(term.text),
   /** a dash separates words - like that */
   hasDash: term => hasDash.test(term.post) || hasDash.test(term.pre),
   /** is it multiple words combinded */

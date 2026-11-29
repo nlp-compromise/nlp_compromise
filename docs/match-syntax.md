@@ -14,7 +14,7 @@ nlp('the cat sat down').match('#Determiner #Noun').text()
 
 | Token | Means | Example pattern | Matches |
 |---|---|---|---|
-| `word` | exact word (case-insensitive, lemma-aware) | `sat` | "sat" |
+| `word` | exact word (case-insensitive, not lemma-aware) | `sat` | "sat" |
 | `#Tag` | a part-of-speech [tag](tag-definitions.md) | `#Person` | "John" |
 | `.` | exactly one of any term | `the . sat` | "the cat sat" |
 | `*` | zero or more of any term (greedy) | `the * sat` | "the cat quickly sat" |

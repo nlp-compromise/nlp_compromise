@@ -15,7 +15,8 @@ const addresses = function (n) {
 
 // setup easy helper methods
 const selections = [
-  ['hyphenated', '@hasHyphen .'],
+  // two joined terms - not a hyphen inside one, like 're-do'
+  ['hyphenated', '(@hasHyphen && !/.[-–—]./) .'],
   ['hashTags', '#HashTag'],
   ['emails', '#Email'],
   ['emoji', '#Emoji'],

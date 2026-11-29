@@ -13,7 +13,7 @@ const entry = pkg.exports['./shared'].import
 
 // the i18n libraries import these by name - removing one is a breaking change
 test('shared export names', function (t) {
-  const want = ['checkSpec', 'clauses', 'europeanNumbers', 'lazy', 'misc', 'properNouns', 'redact', 'tagSet', 'topics']
+  const want = ['checkSpec', 'clauses', 'europeanNumbers', 'lazy', 'misc', 'properNouns', 'quickSplit', 'redact', 'tagSet', 'topics']
   t.deepEqual(Object.keys(shared).sort(), want, here + 'export names')
   const pluginKeys = ['api', 'lib', 'model', 'methods', 'compute', 'hooks', 'tags', 'words', 'frozen', 'mutate']
   want.filter(k => k !== 'properNouns' && k !== 'tagSet').forEach(k => {
@@ -88,5 +88,22 @@ test('shared plugins on a tokenize-only build', function (t) {
   t.equal(out.noEnglish, 1, here + 'clauses has no english word-rules')
   t.deepEqual(out.ownRules, ['il part', 'mais elle reste'], here + 'clauses takes rules from the model')
   t.deepEqual(out.spec, ['skip'], here + 'checkSpec runs')
+  t.end()
+})
+
+test('shared quickSplit', function (t) {
+  const term = (normal, post, tag) => ({ normal, post, tags: new Set(tag ? [tag] : []) })
+  const quickSplit = shared.quickSplit.methods.two.quickSplit
+  const texts = doc => quickSplit(doc).map(terms => terms.map(o => o.normal).join(' '))
+  let doc = [[term('vengo', ', '), term('se', ' '), term('posso', '.')]]
+  t.deepEqual(texts(doc), ['vengo', 'se posso'], here + 'splits on a comma')
+  doc = [[term('暑い', ''), term('ので', '、'), term('帰ります', '。')]]
+  t.deepEqual(texts(doc), ['暑い ので', '帰ります'], here + 'splits on a japanese comma')
+  doc = [[term('toronto', ', ', 'Place'), term('canada', '', 'Place')]]
+  t.deepEqual(texts(doc), ['toronto canada'], here + 'keeps a place together')
+  doc = [[term('grande', ', ', 'Adjective'), term('vecchia', ' ', 'Adjective'), term('casa', '')]]
+  t.deepEqual(texts(doc), ['grande vecchia casa'], here + 'keeps adjectives together')
+  doc = [[term('1', ', '), term('2', ', '), term('3', ',')]]
+  t.deepEqual(texts(doc), ['1 2 3'], here + 'keeps a list of numbers together')
   t.end()
 })

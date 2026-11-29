@@ -31,6 +31,8 @@ export const topics: Plugin
 export const misc: Plugin
 /** plugin adding .clauses() - splits on parentheses and quotations when the misc plugin is present */
 export const clauses: Plugin
+/** plugin adding methods.two.quickSplit(document), which splits each sentence into clauses at its commas, colons and semicolons */
+export const quickSplit: Plugin
 /** the english tagset, for use in a plugin as { tags: { ...tagSet } } */
 export const tagSet: { [tag: string]: { is?: string; not?: string[]; also?: string[]; aliases?: (string | null)[]; color?: string } }
 export interface EuropeanLocale {

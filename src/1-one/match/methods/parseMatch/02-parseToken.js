@@ -20,6 +20,8 @@ const captureName = /^<\s*([^\s>]+)\s*>/
 }
 */
 const titleCase = str => str.charAt(0).toUpperCase() + str.substring(1)
+// 'vb' or 'Vb' to a real tag name
+const toTag = (name, aliases) => aliases?.[name] || aliases?.[titleCase(name)] || titleCase(name)
 const end = (str) => str.charAt(str.length - 1)
 const start = (str) => str.charAt(0)
 const stripStart = (str) => str.substring(1)
@@ -173,12 +175,12 @@ const parseToken = function (w, opts, aliases) {
       if (/\//.test(w)) {
         const split = obj.root.split(/\//)
         obj.root = split[0]
-        obj.pos = split[1]
-        if (obj.pos === 'adj') {
-          obj.pos = 'Adjective'
+        // any tag or alias - '{walk/vb}'
+        obj.pos = toTag(split[1], aliases)
+        // legacy '{walk/VERB}'
+        if (aliases && !aliases[obj.pos]) {
+          obj.pos = toTag(split[1].toLowerCase(), aliases)
         }
-        // titlecase
-        obj.pos = obj.pos.charAt(0).toUpperCase() + obj.pos.substr(1).toLowerCase()
         // add sense-number too
         if (split[2] !== undefined) {
           obj.sense = split[2]
@@ -202,11 +204,7 @@ const parseToken = function (w, opts, aliases) {
   //do the actual token content
   if (start(w) === '#') {
     const name = stripStart(w)
-    obj.tag = aliases?.[name]
-    if (!obj.tag) {
-      obj.tag = titleCase(name)
-      obj.tag = aliases?.[obj.tag] || obj.tag
-    }
+    obj.tag = toTag(name, aliases)
     return obj
   }
   //dynamic function on a term object

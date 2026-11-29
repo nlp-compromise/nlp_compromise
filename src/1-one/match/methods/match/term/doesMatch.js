@@ -103,7 +103,7 @@ const doesMatch = function (term, reg, index, length) {
   if (reg.fastOr !== undefined) {
     // {work/verb} must be a verb
     if (reg.pos && !term.tags.has(reg.pos)) {
-      return null
+      return false
     }
     const str = term.root || term.implicit || term.machine || term.normal
     return reg.fastOr.has(str) || reg.fastOr.has(term.text)

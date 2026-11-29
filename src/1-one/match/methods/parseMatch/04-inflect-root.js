@@ -10,20 +10,28 @@ const inflect = function (token, world, kind, fallback) {
 // explicitly-set POS - '{sweet/adjective}'
 const byPos = { Verb: 'verb', Noun: 'noun', Adjective: 'adjective' }
 
+// '{walk/pres}' inflects as a verb
+const getKind = function (pos, tagSet) {
+  const found = Object.keys(byPos).find(tag => tag === pos || tagSet[pos]?.parents.includes(tag))
+  return byPos[found]
+}
+
 // turn '{walk}' into 'walking', 'walked', etc
 const inflectRoot = function (regs, world) {
   // do we have compromise/two?
   regs = regs.map(token => {
+    // roots inside '({walk}|foo)'
+    if (token.choices) {
+      token.choices = token.choices.map(block => inflectRoot(block, world))
+    }
     // a reg to convert '{foo}'
     if (token.root) {
       // check if compromise/two is loaded
       if (world.methods.two && world.methods.two.transform) {
         let choices = []
-        if (token.pos) {
-          if (Object.hasOwn(byPos, token.pos)) {
-            const kind = byPos[token.pos]
-            choices = inflect(token, world, kind, kind === 'verb' ? [] : [token.root])
-          }
+        const kind = token.pos && getKind(token.pos, world.model.one.tagSet)
+        if (kind) {
+          choices = inflect(token, world, kind, kind === 'verb' ? [] : [token.root])
         } else {
           // do verb/noun/adj by default
           choices = [

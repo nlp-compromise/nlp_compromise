@@ -117,3 +117,47 @@ test('sense match', function (t) {
   t.equal(doc.has('{stool/Noun/chair}'), true, here + '{stool/Noun/chair}')
   t.end()
 })
+test('root match - pos is any tag', function (t) {
+  const arr = [
+    ['he walks home', '{walk/vb}', ['walks']],
+    ['he walks home', '{walk/pres}', ['walks']],
+    ['he walks home', '{walk/PresentTense}', ['walks']],
+    ['he walks home', '{walk/VERB}', ['walks']],
+    ['he walks home', '{walk/past}', []],
+    ['he walks home', '{walk/foo}', []],
+    ['he took two walks', '{walk/verb}', []],
+    ['he took two walks', '{walk/plural}', ['walks']],
+    ['walking is his favourite hobby', '{walk/verb}', []],
+    ['he ran quickly', '{quick/adverb}', ['quickly']],
+  ]
+  arr.forEach(([str, reg, want]) => {
+    t.deepEqual(nlp(str).match(reg).out('array'), want, here + `${reg} - '${str}'`)
+  })
+  t.end()
+})
+
+test('root match - greedy and groups', function (t) {
+  const arr = [
+    // a pos mismatch ends a greedy match
+    ['he walks the dog home', '{walk/verb}+', ['walks']],
+    ['he walks walked home', '{walk/verb}+', ['walks walked']],
+    ['he walks home', '{walk/verb}*', ['walks']],
+    // roots inside groups
+    ['he walks home', '({walk/verb}|foo)', ['walks']],
+    ['he walks home', '({walk}|foo)', ['walks']],
+    ['he walks home', '({walk/verb} && #Verb)', ['walks']],
+    ['he walks home', '({walk/noun}|foo)', []],
+    ['he walks home', '(he {walk}|foo)', ['he walks']],
+  ]
+  arr.forEach(([str, reg, want]) => {
+    t.deepEqual(nlp(str).match(reg).out('array'), want, here + `${reg} - '${str}'`)
+  })
+  t.end()
+})
+
+test('root match - in a net', function (t) {
+  const net = nlp.buildNet([{ match: '({walk/verb}|foo)' }])
+  t.deepEqual(nlp('he walked home').match(net).out('array'), ['walked'], here + 'root inside a net group')
+  t.equal(nlp('he took two walks').match(net).found, false, here + 'noun is not {walk/verb}')
+  t.end()
+})

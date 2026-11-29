@@ -1,3 +1,26 @@
+// a bracket split from its term by a space - '[ a b ]' or '[<name> a]'
+const isBare = token => token.groupStart !== token.groupEnd &&
+  Object.keys(token).every(k => k === 'group' || k === 'groupStart' || k === 'groupEnd')
+
+// move a lone bracket onto the term beside it
+const foldBrackets = function (regs) {
+  regs.forEach((token, i) => {
+    if (!isBare(token)) {
+      return
+    }
+    const next = regs[i + 1]
+    const prev = regs[i - 1]
+    if (token.groupStart && next) {
+      next.groupStart = true
+      next.group = token.group
+    } else if (token.groupEnd && prev) {
+      prev.groupEnd = true
+      prev.group ??= null
+    }
+  })
+  return regs.filter((token, i) => !isBare(token) || (token.groupStart ? !regs[i + 1] : !regs[i - 1]))
+}
+
 // name any [unnamed] capture-groups with a number
 const nameGroups = function (regs) {
   let index = 0
@@ -82,7 +105,7 @@ const fuzzyOr = function (regs) {
 
 const postProcess = function (regs) {
   // ensure all capture groups names are filled between start and end
-  regs = nameGroups(regs)
+  regs = nameGroups(foldBrackets(regs))
   // convert 'choices' format to 'fastOr' format
   regs = doFastOrMode(regs)
   // support ~(foo|bar)~

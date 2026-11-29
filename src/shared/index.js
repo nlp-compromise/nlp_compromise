@@ -18,6 +18,8 @@ export { default as clauses } from './clauses.js'
 // ==/shared==
 // tags, reads and writes numbers with a decimal-comma - '1.234,56'
 export { default as europeanNumbers } from './european-numbers/plugin.js'
+// methods.two.quickSplit() - sentences into clauses, at their commas
+export { default as quickSplit } from './quick-split/plugin.js'
 // used for testing
 export { default as checkSpec } from './spec/plugin.js'
 // efrt-packed names of people and places, keyed by tag
