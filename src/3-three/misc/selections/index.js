@@ -26,6 +26,7 @@ const selections = [
   // ['pronouns', '#Pronoun'],
   ['conjunctions', '#Conj'],
   ['prepositions', '#Prep'],
+  ['determiners', '#Determiner'],
   ['abbreviations', '#Abbr'],
   ['honorifics', '#Hon'],
 ]
