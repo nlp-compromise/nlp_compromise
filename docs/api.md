@@ -176,6 +176,7 @@ These return specialised sub-views with extra methods. e.g. `doc.verbs().toPastT
 - **`.pronouns(n?)`** — return terms like `'he'`
 - **`.conjunctions(n?)`** — return terms like `'but'`
 - **`.prepositions(n?)`** — return terms like `'of'`
+- **`.determiners(n?)`** — return terms like `'the'`
 - **`.honorifics(n?)`** — return terms like `'Dr.'`
 - **`.abbreviations(n?)`** — return terms like `'st.'`
 - **`.phoneNumbers(n?)`** — return terms like `'(939) 555-0113'`

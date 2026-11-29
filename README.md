@@ -753,6 +753,7 @@ _(these methods are on the main `nlp` object)_
 - **[.pronouns()](https://observablehq.com/@spencermountain/compromise-selections)** - things like `'he'`
 - **[.conjunctions()](https://observablehq.com/@spencermountain/compromise-selections)** - things like `'but'`
 - **[.prepositions()](https://observablehq.com/@spencermountain/compromise-selections)** - things like `'of'`
+- **[.determiners()](https://observablehq.com/@spencermountain/compromise-selections)** - things like `'the'`
 - **[.abbreviations()](https://observablehq.com/@spencermountain/compromise-selections)** - things like `'Mrs.'`
 - **[.people()](https://observablehq.com/@spencermountain/topics-named-entity-recognition)** - names like 'John F. Kennedy'
   - **[.people().json()](https://observablehq.com/@spencermountain/topics-named-entity-recognition)** - get person-name metadata

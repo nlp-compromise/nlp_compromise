@@ -86,6 +86,7 @@ test('constructor api', function (t) {
     pronouns: () => { nlp('foo').pronouns() },
     conjunctions: () => { nlp('foo').conjunctions() },
     prepositions: () => { nlp('foo').prepositions() },
+    determiners: () => { nlp('foo').determiners() },
     abbreviations: () => { nlp('foo').abbreviations() },
     contractions: () => { nlp('foo').contractions() },
     parentheses: () => { nlp('Use a pointed stick (a pencil) or a similar tool').parentheses().data() },

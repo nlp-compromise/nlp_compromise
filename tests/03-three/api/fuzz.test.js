@@ -28,6 +28,7 @@ const subsets = [
   'pronouns',
   'conjunctions',
   'prepositions',
+  'determiners',
   'sentences',
   'phoneNumbers',
   'addresses',

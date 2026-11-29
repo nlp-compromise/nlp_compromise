@@ -34,6 +34,8 @@ interface Three extends View {
   conjunctions: (n?: number) => View
   /** return terms like `'of'`*/
   prepositions: (n?: number) => View
+  /** return terms like `'the'`*/
+  determiners: (n?: number) => View
   /** return terms like `'Dr.'`*/
   honorifics: (n?: number) => View
   /** return terms like `'st.'`*/
