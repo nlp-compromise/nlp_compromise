@@ -222,8 +222,17 @@ declare class View {
   json: (options?: JsonProps | string) => any
   /** pretty-print the current document and its tags */
   debug: () => View
-  /** some named output formats */
-  out: (format?: outMethods) => any
+  /** return the document in a named or custom format */
+  out(format: 'array' | 'terms'): string[]
+  out(format: 'freq' | 'frequency' | 'topk'): { normal: string, count: number }[]
+  out(format: 'tags'): Record<string, string[]>[]
+  out(format: 'json' | 'offset' | 'offsets'): any[]
+  out(format: 'debug'): this
+  out(format: object): string
+  out(format?: 'text' | 'normal' | 'root' | 'machine' | 'reduced' | 'hash' | 'md5' | 'spec' | 'best-tag'): string
+  /** a format only known at run time keeps the old `any` */
+  out<T extends string>(format: string extends T ? T : never): any
+  out(format?: outMethods): any
   /** produce an html string */
   html: (toHighlight: object) => string
   /** produce an html string */

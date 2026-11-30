@@ -3,7 +3,8 @@ export type Document = Term[][]
 export type Pointer = [n?: number, start?: number, end?: number, startId?: string, endId?: string]
 
 export type outMethods =
-  'text' | 'normal' | 'offset' | 'terms' | 'topk' | 'json' | 'tags' | 'array' | 'best-tag' | 'debug'
+  'text' | 'normal' | 'root' | 'machine' | 'reduced' | 'hash' | 'md5' | 'spec' | 'best-tag' |
+  'array' | 'terms' | 'freq' | 'frequency' | 'topk' | 'tags' | 'json' | 'offset' | 'offsets' | 'debug'
 
 export type Groups = object
 
