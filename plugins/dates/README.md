@@ -45,6 +45,16 @@ doc.dates().get()[0]
 */
 ```
 
+TypeScript keeps the plugin methods when using the returned extension (the original `nlp` import keeps its own type, so use the returned value, or `nlp<DatesMethods>(text)`):
+
+```ts
+import nlp from 'compromise'
+import datePlugin from 'compromise-dates'
+
+const nlpEx = nlp.extend(datePlugin)
+nlpEx('the second monday of february').dates().get()
+```
+
 <img height="10px" src="https://user-images.githubusercontent.com/399657/68221862-17ceb980-ffb8-11e9-87d4-7b30b6488f16.png"/>
 
 <img height="15px" src="https://user-images.githubusercontent.com/399657/68221862-17ceb980-ffb8-11e9-87d4-7b30b6488f16.png"/>
