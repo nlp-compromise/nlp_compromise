@@ -28,6 +28,12 @@ export interface ReplaceWithProps {
   tags?: boolean
 }
 
+type Falsy = '' | 0 | 0n | false | null | undefined
+/** what .map() returns when there are no matches: a truthy emptyResult, or an empty view */
+type MapEmpty<E> = Exclude<E, Falsy> | ([Extract<Falsy, E>] extends [never] ? never : View)
+/** a .map() array item: the callback's value, or an empty view where it returned nothing */
+type MapItem<T> = Exclude<T, undefined> | (undefined extends T ? View : never)
+
 declare class View {
   // Utils
   /** is this document empty? */
@@ -67,15 +73,17 @@ declare class View {
 
   // Loops
   /** run a function on each phrase, as an individual document */
-  forEach: (fn: (m: View) => void) => View
+  forEach: (fn: (m: View, i: number) => void) => View
   /** run each phrase through a function, and create a new document */
-  map: (fn: (m: View) => any, emptyResult?: any) => View | []
+  map<E = undefined>(fn: (m: View, i: number) => View | void, ...rest: [] | [emptyResult: E]): View | MapEmpty<E>
+  /** return callback strings or objects as an array (a phrase that returns nothing becomes an empty view); pass [] as emptyResult to always get an array */
+  map<T extends string | object | null | undefined, E = undefined>(fn: (m: View, i: number) => T, ...rest: [] | [emptyResult: E]): MapItem<T>[] | MapEmpty<E>
   /** return only the phrases that return true */
-  filter: (fn: (m: View) => boolean) => View
-  /** return a document with only the first phrase that matches */
-  find: (fn: (m: View) => boolean) => View | undefined
+  filter: (fn: (m: View, i: number) => boolean) => View
+  /** return a document with only the first phrase that matches, or an empty view when nothing matches */
+  find: (fn: (m: View, i: number) => boolean) => View
   /** return true or false if there is one matching phrase */
-  some: (fn: (m: View) => boolean) => View
+  some: (fn: (m: View, i: number) => boolean) => boolean
   /** sample a subset of the results */
   random: (n?: number) => View
 
