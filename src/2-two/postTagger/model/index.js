@@ -1054,6 +1054,12 @@ const multi = [
 
   // university of Toronto → Organization
   ['university of #Place', Org],
+  // Bank of Canada → Organization (not 'Bank of Turkey Creek')
+  ...[' !#Place', '$'].map(end => [
+    `[(@isTitleCase && bank && !#Organization) of (#Country && !north && !south && !east && !west) #Country*]${end}`,
+    Org,
+    { n: '@hasComma #Country' },
+  ]),
   // Name pairs can be business names without a known organization suffix. → ProperNoun
   ['#Prop & #Prop', Prop],
   // John & Mary Ltd → Organization
