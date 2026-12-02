@@ -10,6 +10,18 @@ a twenty fifth of it {Fraction,Fraction,Fraction,Prep,Noun}
 # Government names include the head, but not the leading article.
 the government of India {Det,Organization,Organization,Organization}
 
+# Title-case bank names include countries; river banks, lakes, lowercase banks, country lists, places named after a country
+# direction-led countries (which would leave a partial "Bank of") and names such as "West Bank" keep their country reading.
+The Bank of Canada raised rates. {Det,Organization,Organization,Organization,Past,Plural}
+the Bank of New Zealand {Det,Organization,Organization,Organization,Organization}
+He sat on the bank of the river. {Noun,Past,Prep,Det,Noun,Prep,Det,Noun}
+the left bank of France {Det,Adj,Noun,Prep,Country}
+the Bank of Lake Ontario {Det,Noun,Prep,Place,Region}
+the Bank of South Korea {Det,Noun,Prep,Country,Country}
+the West Bank of Israel {Det,Organization,Organization,Prep,Country}
+the Bank of Canada, Japan and France {Det,Noun,Prep,Country,Country,Conj,Country}
+Bank of Turkey Creek was flooded. {Noun,Prep,Place,Place,Copula,Past}
+
 # Comparisons preserve plural objects; ordinary verb uses still work.
 The planet has moons a lot like ours. {Det,Noun,Pres,Plural,Adv,Adv,Prep,Poss}
 He studies a lot. {Noun,Pres,Adv,Adv}
