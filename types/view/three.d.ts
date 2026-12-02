@@ -1,5 +1,5 @@
 import type View from './two.d.ts'
-import type { JsonProps } from '../misc.d.ts'
+import type { JsonProps, JsonTerm } from '../misc.d.ts'
 
 interface Three extends View {
   // Selections
@@ -160,6 +160,8 @@ export interface MoneyValue {
 }
 
 export interface MoneyJson {
+  text: string
+  terms: JsonTerm[]
   money: MoneyValue
   [key: string]: unknown
 }
@@ -167,7 +169,11 @@ export interface MoneyJson {
 export interface Money extends Omit<Numbers, 'toOrdinal' | 'toCardinal' | 'toFraction' | 'toPercentage' | 'toDecimal'> {
   parse: (n?: number) => MoneyValue[]
   get: (n?: number) => number[]
-  json: (n?: number | JsonProps | string) => MoneyJson[]
+  json: {
+    <T extends object = MoneyJson>(n?: number | JsonProps | string): T[]
+    // keeps ReturnType<Money['json']> as MoneyJson[]
+    (n?: number | JsonProps | string): MoneyJson[]
+  }
   values: (n?: number, opts?: object) => Numbers
   units: () => View
   /** drop matches that do not parse to a usable number */

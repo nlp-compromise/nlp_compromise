@@ -3,6 +3,8 @@ import type {
   Pointer,
   Groups,
   JsonProps,
+  JsonResult,
+  JsonOffset,
   outMethods,
   matchOptions,
   Term,
@@ -226,15 +228,20 @@ declare class View {
   // Output
   /** return the document as text */
   text: (options?: string | object) => string
-  /** pull out desired metadata from the document */
-  json: (options?: JsonProps | string) => any
+  /** pull out desired metadata from the document (pass a row type, or assign to one, to describe option or plugin keys; it is not checked) */
+  json: {
+    <T extends object = JsonResult>(options?: JsonProps | string): T[]
+    // keeps ReturnType<View['json']> as JsonResult[]
+    (options?: JsonProps | string): JsonResult[]
+  }
   /** pretty-print the current document and its tags */
   debug: () => View
   /** return the document in a named or custom format */
   out(format: 'array' | 'terms'): string[]
   out(format: 'freq' | 'frequency' | 'topk'): { normal: string, count: number }[]
   out(format: 'tags'): Record<string, string[]>[]
-  out(format: 'json' | 'offset' | 'offsets'): any[]
+  out(format: 'json'): JsonResult[]
+  out(format: 'offset' | 'offsets'): (JsonResult & { offset: JsonOffset })[]
   out(format: 'debug'): this
   out(format: object): string
   out(format?: 'text' | 'normal' | 'root' | 'machine' | 'reduced' | 'hash' | 'md5' | 'spec' | 'best-tag'): string
