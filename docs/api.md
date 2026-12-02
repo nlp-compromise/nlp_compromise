@@ -36,7 +36,7 @@ _(available on every View)_
 ### Loops
 
 - **`.forEach(fn)`** — run a function on each phrase, as an individual document
-- **`.map(fn, emptyResult?)`** — run each phrase through a function, and create a new document
+- **`.map(fn, emptyResult?)`** — run each phrase through a function, returning an array for strings/objects (`[]` ensures an array for no matches)
 - **`.filter(fn)`** — return only the phrases that return true
 - **`.find(fn)`** — return a document with only the first phrase that matches
 - **`.some(fn)`** — return true or false if there is one matching phrase

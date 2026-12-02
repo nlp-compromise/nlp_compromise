@@ -176,7 +176,7 @@ export interface Money extends Omit<Numbers, 'toOrdinal' | 'toCardinal' | 'toFra
   isCardinal: () => this
   isUnit: (units: string | string[] | object) => this
   clone: (shallow?: boolean) => this
-  filter: (fn: (m: this) => boolean) => this
+  filter: (fn: (m: this, i: number) => boolean) => this
   numbers: (n?: number, opts?: object) => Numbers
   currency: (n?: number) => string[]
   set: (n: number | string) => this
