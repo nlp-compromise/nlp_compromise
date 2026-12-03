@@ -1,6 +1,6 @@
 import nlp from 'compromise'
 import type View from 'compromise/view/one'
-import type { outMethods } from 'compromise/misc'
+import type { JsonResult, JsonOffset, outMethods } from 'compromise/misc'
 
 type Equal<A, B> = (<T>() => T extends A ? 1 : 2) extends
   (<T>() => T extends B ? 1 : 2) ? true : false
@@ -52,8 +52,11 @@ type FrequencyResult = Expect<Equal<(typeof frequencyResults)[number], { normal:
 const tags = doc.out('tags')
 type TagsResult = Expect<Equal<typeof tags, Record<string, string[]>[]>>
 
-const jsonResults = [doc.out('json'), doc.out('offset'), doc.out('offsets')]
-type JsonResult = Expect<Equal<(typeof jsonResults)[number], any[]>>
+const json = doc.out('json')
+type Json = Expect<Equal<typeof json, JsonResult[]>>
+
+const offsetResults = [doc.out('offset'), doc.out('offsets')]
+type OffsetResult = Expect<Equal<(typeof offsetResults)[number], (JsonResult & { offset: JsonOffset })[]>>
 
 const debug = doc.out('debug')
 type DebugResult = Expect<Equal<typeof debug, typeof doc>>

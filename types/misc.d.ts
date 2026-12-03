@@ -57,6 +57,34 @@ export interface JsonProps {
   }
 }
 
+/** character position of a result or term */
+export interface JsonOffset {
+  index: number
+  start: number
+  length: number
+}
+
+/** structured term returned by .json() */
+export interface JsonTerm {
+  text: string
+  pre: string
+  post: string
+  normal: string
+  tags: string[]
+  /** additional term metadata */
+  [key: string]: any
+}
+
+/** structured match returned by .json() */
+export interface JsonResult {
+  /** present by default; missing with { text: false } */
+  text: string
+  /** one entry per term; present by default */
+  terms: JsonTerm[]
+  /** additional result metadata */
+  [key: string]: any
+}
+
 // a key-value object of words, terms
 export interface Lexicon {
   [key: string]: string

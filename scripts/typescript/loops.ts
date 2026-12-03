@@ -1,5 +1,6 @@
 import nlp from 'compromise'
 import type View from 'compromise/view/one'
+import type { JsonResult } from 'compromise/misc'
 
 type Equal<A, B> = (<T>() => T extends A ? 1 : 2) extends
   (<T>() => T extends B ? 1 : 2) ? true : false
@@ -128,7 +129,7 @@ declare const input: string
 const sentences: string[] = nlp(input).sentences().map(doc => doc.text(), [])
 
 const json = doc.map(m => m.json())
-type Json = Expect<Equal<typeof json, any[] | View>>
+type Json = Expect<Equal<typeof json, JsonResult[][] | View>>
 
 const viewsWithEmpty = doc.map(m => m.terms(), [])
 type ViewsWithEmpty = Expect<Equal<typeof viewsWithEmpty, View | never[]>>
