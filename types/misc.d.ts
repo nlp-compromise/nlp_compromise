@@ -133,6 +133,9 @@ export interface VerboseOptions {
   pattern?: string
 }
 
+/** which part of the decision-making nlp.verbose() logs */
+export type VerboseMode = 'match' | 'hooks' | 'contractions' | 'tagger' | 'spec'
+
 export interface TypeaheadOptions {
   safe?: boolean
   min?: number
