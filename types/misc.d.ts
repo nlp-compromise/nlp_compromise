@@ -132,3 +132,9 @@ export interface VerboseOptions {
   word?: string
   pattern?: string
 }
+
+export interface TypeaheadOptions {
+  safe?: boolean
+  min?: number
+  max?: number
+}
