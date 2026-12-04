@@ -1,4 +1,4 @@
-import type { Lexicon, Plugin, VerboseOptions, matchOptions, Match, Net } from './misc.d.ts'
+import type { Lexicon, Plugin, TypeaheadOptions, VerboseOptions, matchOptions, Match, Net } from './misc.d.ts'
 import type View from './view/three.d.ts'
 
 /** parse a given text */
@@ -36,19 +36,19 @@ declare namespace nlp {
   /** which compute functions run automatically */
   export function hooks(): string[]
   /**  log our decision-making for debugging */
-  export function verbose(toLog?: boolean | string, options?: VerboseOptions): any
+  export function verbose<T extends object>(this: T, toLog?: boolean | string, options?: VerboseOptions): T
   /**  current semver version of the library */
   export const version: string
   /** connect new tags to tagset graph */
-  export function addTags(tags: object): any
+  export function addTags<T extends object>(this: T, tags: object): T
   /** add new words to internal lexicon */
-  export function addWords(words: Lexicon, isFrozen?:boolean): any
+  export function addWords(words: Lexicon, isFrozen?: boolean): void
   /** turn a list of words into a searchable graph */
   export function buildTrie(words: string[]): object
   /** compile a set of match objects to a more optimized form */
   export function buildNet(matches: Match[]): Net
   /** add words to the autoFill dictionary */
-  export function typeahead(words: Lexicon): any
+  export function typeahead<T extends object>(this: T, words?: string[] | Lexicon, options?: TypeaheadOptions): T
   /** export library for extending with plugins */
   export interface TypedPlugin<Methods extends object> extends Plugin {
     methods: Methods
