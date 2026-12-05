@@ -12,10 +12,10 @@ declare namespace nlp {
   export function lazy(text: string, match?: string): View
   /** mix-in a compromise plugin */
   export function plugin<P extends TypedPlugin<object>>(plugin: P): Extending<P, {}>
-  export function plugin(plugin: Plugin): any
+  export function plugin(plugin: Plugin<View, typeof nlp>): any
   /** mix-in a compromise plugin */
   export function extend<P extends TypedPlugin<object>>(plugin: P): Extending<P, {}>
-  export function extend(plugin: Plugin): any
+  export function extend(plugin: Plugin<View, typeof nlp>): any
   /** turn a match-string into json */
   export function parseMatch(match: string, opts?: matchOptions): ParsedMatch
   /** grab library internals */
@@ -60,7 +60,7 @@ declare namespace nlp {
   /** returns untagged sentences and failing tagged lines, with validation failures */
   export function testSpec(spec: string, verbose?: boolean, throwError?: boolean): View & { failures: SpecFailure[] }
   /** export internal methods for plugins */
-  export interface TypedPlugin<Methods extends object> extends Plugin {
+  export interface TypedPlugin<Methods extends object> extends Plugin<View, typeof nlp> {
     methods: Methods
     /** type-only: the View methods this plugin adds */
     readonly __viewMethods?: Methods
@@ -76,9 +76,9 @@ declare namespace nlp {
     tokenize(text: string, lexicon?: Lexicon): View & Methods
     lazy(text: string, match?: string): View & Methods
     plugin<P extends TypedPlugin<object>>(plugin: P): Extending<P, Methods>
-    plugin(plugin: Plugin): any
+    plugin(plugin: Plugin<View, typeof nlp>): any
     extend<P extends TypedPlugin<object>>(plugin: P): Extending<P, Methods>
-    extend(plugin: Plugin): any
+    extend(plugin: Plugin<View, typeof nlp>): any
   }
 }
 
