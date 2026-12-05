@@ -5,6 +5,31 @@ import spokenYear from '../../../../2-two/preTagger/methods/spokenYear.js'
 // 'twenty twenty-six'
 const parseYear = str => spokenYear(str.split(/[ -]/))
 
+// '3 to 5 kg' - the first number takes the unit of the second
+const punct = '(@hasComma|@hasSemicolon|@hasColon|@hasDash)'
+const rangeUnit = function (m) {
+  if (!m.found) {
+    return ''
+  }
+  // cheap check of the next term, before any matching
+  const [n, start, end] = m.fullPointer[0]
+  const terms = m.document[n]
+  const next = terms[end] ? terms[end].implicit || terms[end].normal : ''
+  const between = next === 'and' && start > 0 && terms[start - 1].normal === 'between'
+  if (!between && next !== 'to' && next !== 'through' && next !== 'or') {
+    return ''
+  }
+  if (m.has('(#Money|#Fraction|#Year)') || m.has(`${punct}$`)) {
+    return ''
+  }
+  const val = '(#Value && !@hasComma && !@hasSemicolon && !@hasColon && !@hasDash)+'
+  const range = m.after(`^${next} ${val} #Unit`)
+  if (range.has('(#Money|#Fraction|#Year)') || range.terms().first().has(punct)) {
+    return ''
+  }
+  return range.match('#Unit$').text('machine')
+}
+
 // '-$4.00kg' -> ['-$', '4.00', 'kg']
 const numericForm = /^([^0-9.]*)(\.?[0-9][0-9,.]*)([^0-9,.].*)?$/
 
@@ -57,7 +82,8 @@ const parseNumber = function (m) {
     str = str.replace(/^c|c$/g, '¢')
   }
   // reach for '12 litres'
-  const unit = m.growRight('#Unit').match('#Unit$').text('machine')
+  const ownUnit = m.growRight('#Unit').match('#Unit$').text('machine')
+  const unit = ownUnit || rangeUnit(m)
   // is it in '3,123' format?
   const hasComma = /[0-9],[0-9]/.test(m.text('text'))
   // parse a numeric-number like '$4.00'
