@@ -166,13 +166,13 @@ declare class View {
 
   // Case
   /** turn every letter of every term to lower-cse */
-  toLowerCase: () => View
+  toLowerCase: () => this
   /** turn every letter of every term to upper case */
-  toUpperCase: () => View
+  toUpperCase: () => this
   /** upper-case the first letter of each term */
-  toTitleCase: () => View
+  toTitleCase: () => this
   /** remove whitespace and title-case each term */
-  toCamelCase: () => View
+  toCamelCase: () => this
 
   // Insert
   /** add these new things to the end */
@@ -211,19 +211,19 @@ declare class View {
   /** add this punctuation or whitespace after each match */
   post: (str?: string, concat?: boolean) => View
   /** remove start and end whitespace */
-  trim: () => View
+  trim: () => this
   /** connect words with hyphen, and remove whitespace */
-  hyphenate: () => View
+  hyphenate: () => this
   /** remove hyphens between words, and set whitespace */
-  dehyphenate: () => View
+  dehyphenate: () => this
   /** alias for .dehyphenate() */
-  deHyphenate: () => View
+  deHyphenate: () => this
   /** add quotation marks around selections */
-  toQuotations: (start?: string, end?: string) => View
+  toQuotations: (start?: string, end?: string) => this
   /** alias for toQuotations() */
-  toQuotation: (start?: string, end?: string) => View
+  toQuotation: (start?: string, end?: string) => this
   /** add parentheses around selections */
-  toParentheses: (start?: string, end?: string) => View
+  toParentheses: (start?: string, end?: string) => this
 
   // Output
   /** return the document as text */
@@ -235,7 +235,7 @@ declare class View {
     (options?: JsonProps | string): JsonResult[]
   }
   /** pretty-print the current document and its tags */
-  debug: () => View
+  debug: () => this
   /** return the document in a named or custom format */
   out(format: 'array' | 'terms'): string[]
   out(format: 'freq' | 'frequency' | 'topk'): { normal: string, count: number }[]
