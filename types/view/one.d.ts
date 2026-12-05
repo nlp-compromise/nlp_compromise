@@ -69,7 +69,7 @@ declare class View {
   termList: () => Term[]
 
   /** run a named operation on the document */
-  compute: (method: string | string[], options?: any) => this
+  compute: (method: string | string[] | ((view: this, options?: any) => void), options?: any) => this
   /** deep-copy the document, so that no references remain */
   clone: (shallow?: boolean) => View
 
@@ -266,10 +266,10 @@ declare class View {
   and: (match: Matchable) => View
   /** return only duplicate matches */
   intersection: (match: Matchable) => View
-  /** return all results except for this */
-  not: (match: Matchable, options?: any) => View
-  /** .not() alias */
-  difference: (match: Matchable, options?: any) => View
+  /** return all results except for this; the options argument is ignored */
+  not: (match: Matchable, options?: unknown) => View
+  /** .not() alias; the options argument is ignored */
+  difference: (match: Matchable, options?: unknown) => View
   /** get everything that is not a match; the argument is ignored */
   complement: (match?: Matchable) => View
   /** remove overlaps in matches; the argument is ignored */
@@ -294,7 +294,7 @@ declare class View {
   /** prevent current tags from being removed */
   freeze: () => this
   /** allow current tags to be changed [default] */
-  unfreeze: () => View
+  unfreeze: () => this
 
   /** quick find for an array of string matches */
   lookup: (trie: object | string[], opts?: object) => View

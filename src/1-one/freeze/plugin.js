@@ -25,6 +25,7 @@ export default {
     // reset all terms to allow  any desctructive tags
     View.prototype.unfreeze = function () {
       this.compute('unfreeze')
+      return this
     }
     // return all frozen terms
     View.prototype.isFrozen = function () {
