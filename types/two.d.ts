@@ -1,4 +1,4 @@
-import type { Lexicon, Plugin, TypeaheadOptions, VerboseOptions, matchOptions, Match, Net } from './misc.d.ts'
+import type { Lexicon, Plugin, TypeaheadOptions, VerboseMode, VerboseOptions, matchOptions, Match, Net } from './misc.d.ts'
 import type View from './view/two.d.ts'
 
 /** parse a given text */
@@ -26,8 +26,8 @@ declare namespace nlp {
   export function methods(): object
   /** which compute functions run automatically */
   export function hooks(): string[]
-  /**  log our decision-making for debugging */
-  export function verbose<T extends object>(this: T, toLog?: boolean | string, options?: VerboseOptions): T
+  /**  log our decision-making for debugging: all of it, or one VerboseMode */
+  export function verbose<T extends object>(this: T, toLog?: boolean | VerboseMode, options?: VerboseOptions): T
   /**  current semver version of the library */
   export const version: string
   /** connect new tags to tagset graph */

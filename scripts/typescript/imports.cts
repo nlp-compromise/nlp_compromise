@@ -23,7 +23,7 @@ tokenize('hello').nouns()
 three('three').numbers().add('three')
 
 // The public type-only subpaths must also resolve from CommonJS consumers.
-import type { Lexicon, Term } from 'compromise/misc'
+import type { Lexicon, Term, VerboseMode } from 'compromise/misc'
 import type One from 'compromise/view/one'
 import type { Matchable, ReplaceWithProps } from 'compromise/view/one'
 import type Two from 'compromise/view/two'
@@ -57,3 +57,8 @@ type PluginResult = Expect<Equal<ReturnType<typeof extended.customText>, string>
 type OnePlugin = Expect<Equal<one.TypedPlugin<CustomMethods>['methods'], CustomMethods>>
 type TwoPlugin = Expect<Equal<two.TypedPlugin<CustomMethods>['methods'], CustomMethods>>
 type ThreePlugin = Expect<Equal<three.TypedPlugin<CustomMethods>['methods'], CustomMethods>>
+
+const cjsMode: VerboseMode = 'tagger'
+nlp.verbose(cjsMode)
+// @ts-expect-error verbose mode is misspelled
+nlp.verbose('taggr')
