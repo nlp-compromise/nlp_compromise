@@ -25,7 +25,10 @@ const wrap = function (view, start, end) {
 const methods = {
   /** add this punctuation or whitespace before each match: */
   pre: function (str, concat) {
-    if (str === undefined && this.found) {
+    if (str === undefined) {
+      if (!this.found) {
+        return ''
+      }
       return this.docs[0][0].pre
     }
     return setSide(this, 'pre', str, concat)
@@ -34,6 +37,9 @@ const methods = {
   /** add this punctuation or whitespace after each match: */
   post: function (str, concat) {
     if (str === undefined) {
+      if (!this.found) {
+        return ''
+      }
       const last = this.docs.at(-1)
       return last.at(-1).post
     }
