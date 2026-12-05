@@ -69,7 +69,7 @@ declare class View {
   termList: () => Term[]
 
   /** run a named operation on the document */
-  compute: (method: string | string[], options?: any) => View
+  compute: (method: string | string[], options?: any) => this
   /** deep-copy the document, so that no references remain */
   clone: (shallow?: boolean) => View
 
@@ -271,22 +271,22 @@ declare class View {
 
   // Tag
   /** Give all terms the given tag */
-  tag: (tag: string, reason?: string) => View
+  tag: (tag: string, reason?: string) => this
   /** Only apply tag to terms if it is consistent with current tags */
-  tagSafe: (tag: string, reason?: string) => View
+  tagSafe: (tag: string, reason?: string) => this
   /** Remove this term from the given terms */
-  unTag: (tag: string, reason?: string) => View
+  unTag: (tag: string, reason?: string) => this
   /** return only the terms that can be this tag */
   canBe: (tag: string) => View
 
   // Cache
   /** freeze the current state of the document, for speed-purposes */
-  cache: (options?: object) => View
+  cache: (options?: object) => this
   /** un-freezes the current state of the document, so it may be transformed */
-  uncache: (options?: object) => View
+  uncache: (options?: object) => this
 
   /** prevent current tags from being removed */
-  freeze: () => View
+  freeze: () => this
   /** allow current tags to be changed [default] */
   unfreeze: () => View
 
