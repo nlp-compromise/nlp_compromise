@@ -206,10 +206,16 @@ declare class View {
   normalize: (options?: object) => View
 
   // Whitespace
+  /** return the text before the first match */
+  pre(): string
   /** add this punctuation or whitespace before each match */
-  pre: (str?: string, concat?: boolean) => View
+  pre(str: string, concat?: boolean): this
+  pre(str?: string, concat?: boolean): string | this
+  /** return the text after the last match */
+  post(): string
   /** add this punctuation or whitespace after each match */
-  post: (str?: string, concat?: boolean) => View
+  post(str: string, concat?: boolean): this
+  post(str?: string, concat?: boolean): string | this
   /** remove start and end whitespace */
   trim: () => this
   /** connect words with hyphen, and remove whitespace */
@@ -234,8 +240,8 @@ declare class View {
     // keeps ReturnType<View['json']> as JsonResult[]
     (options?: JsonProps | string): JsonResult[]
   }
-  /** pretty-print the current document and its tags */
-  debug: () => this
+  /** pretty-print using tags, chunks, highlight, freeze, or frozen; unknown formats print tags */
+  debug: (format?: 'tags' | 'chunks' | 'highlight' | 'freeze' | 'frozen' | (string & {})) => this
   /** return the document in a named or custom format */
   out(format: 'array' | 'terms'): string[]
   out(format: 'freq' | 'frequency' | 'topk'): { normal: string, count: number }[]
@@ -264,10 +270,10 @@ declare class View {
   not: (match: Matchable, options?: any) => View
   /** .not() alias */
   difference: (match: Matchable, options?: any) => View
-  /** get everything that is not a match */
-  complement: (match: Matchable) => View
-  /** remove overlaps in matches */
-  settle: (match: Matchable) => View
+  /** get everything that is not a match; the argument is ignored */
+  complement: (match?: Matchable) => View
+  /** remove overlaps in matches; the argument is ignored */
+  settle: (match?: Matchable) => View
 
   // Tag
   /** Give all terms the given tag */
