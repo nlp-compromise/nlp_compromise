@@ -29,6 +29,7 @@ import type { Matchable, ReplaceWithProps } from 'compromise/view/one'
 import type Two from 'compromise/view/two'
 import type Three from 'compromise/view/three'
 import type { Nouns } from 'compromise/view/three'
+import type { AdjectiveConjugation, AdverbConjugation, NounConjugation, VerbConjugation } from 'compromise/view/three'
 
 type Equal<A, B> = (<T>() => T extends A ? 1 : 2) extends
   (<T>() => T extends B ? 1 : 2) ? true : false
@@ -41,11 +42,16 @@ const lexicon: Lexicon = { kermit: 'FirstName' }
 const doc = nlp('Kermit walks', lexicon)
 const termList = doc.termList()
 const nouns = doc.nouns()
+const verbConjugations: VerbConjugation[] = doc.verbs().conjugate()
+const nounConjugations: NounConjugation[] = nouns.conjugate()
+const adjectiveConjugations: AdjectiveConjugation[] = doc.adjectives().conjugate()
+const adverbConjugations: AdverbConjugation[] = doc.adverbs().conjugate()
 type TermsResult = Expect<Equal<typeof termList, Term[]>>
 type NounsResult = Expect<Equal<typeof nouns, Nouns>>
 const match: Matchable = one('walks')
 const options: ReplaceWithProps = { case: true }
 doc.match(match).replaceWith('runs', options)
+void [verbConjugations, nounConjugations, adjectiveConjugations, adverbConjugations]
 
 // @ts-expect-error the public type must preserve its property types
 const invalidTerm: Term = { text: 123 }

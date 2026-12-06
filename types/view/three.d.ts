@@ -89,10 +89,18 @@ interface Three extends View {
   topics: (n?: number) => View
 }
 
+/** conjugated forms of a noun */
+export interface NounConjugation {
+  Singular: string
+  Plural?: string
+}
+
 // Nouns class
 export interface Nouns extends View {
   /** grab the parsed noun-phrase */
   parse: (n?: number) => object[]
+  /** return all forms of these nouns */
+  conjugate: (n?: number) => NounConjugation[]
   /** return only plural nouns */
   isPlural: () => View
   /** get any adjectives describing this noun*/
@@ -262,6 +270,16 @@ export interface People extends View {
   parse: () => object[]
 }
 
+/** conjugated forms of a verb */
+export interface VerbConjugation {
+  Infinitive: string
+  PastTense: string
+  PresentTense: string
+  Gerund: string
+  FutureTense?: string
+  Participle?: string
+}
+
 // Verbs class
 export interface Verbs extends View {
   /** grab the parsed verb-phrase */
@@ -291,7 +309,7 @@ export interface Verbs extends View {
   toPastParticiple: () => View
 
   /** return all forms of these verbs */
-  conjugate: () => object[]
+  conjugate: (n?: number) => VerbConjugation[]
   /** return verbs with 'not' */
   isNegative: () => View
   /** only verbs without 'not'*/
@@ -325,11 +343,20 @@ export interface Slashes extends View {
   split: () => View
 }
 
+/** conjugated forms of an adjective */
+export interface AdjectiveConjugation {
+  Adjective: string
+  Comparative: string
+  Superlative: string
+  Noun: string
+  Adverb: string
+}
+
 export interface Adjectives extends View {
   /** get the words describing this adjective */
   adverbs: () => View
   /**  return all forms of these */
-  conjugate: () => object[]
+  conjugate: (n?: number) => AdjectiveConjugation[]
   toRoot: (n?: number) => View
   /** 'quick' -> 'quicker' */
   toComparative: (n?: number) => View
@@ -341,7 +368,16 @@ export interface Adjectives extends View {
   toNoun: (n?: number) => View
 }
 
-// only overloads .json()
-export interface Adverbs extends View { }
+/** conjugated forms of an adverb */
+export interface AdverbConjugation {
+  Adverb: string
+  Adjective: string
+}
+
+// also overrides .json() at runtime
+export interface Adverbs extends View {
+  /** return all forms of these */
+  conjugate: (n?: number) => AdverbConjugation[]
+}
 
 export default Three
