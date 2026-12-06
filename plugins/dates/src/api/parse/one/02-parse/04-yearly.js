@@ -1,5 +1,6 @@
 import { Quarter, Season, Year } from '../units/index.js'
 import spacetime from 'spacetime'
+import { relativeYear } from '../_lib.js'
 
 const fmtToday = function (context) {
   return {
@@ -30,6 +31,8 @@ const parseYearly = function (doc, context) {
       if (num) {
         s = s.year(num)
       }
+    } else if (relativeYear(doc, context)) {
+      s = s.year(relativeYear(doc, context))
     }
     const unit = new Season(s, null, context)
     if (unit.d.isValid() === true) {
@@ -45,6 +48,8 @@ const parseYearly = function (doc, context) {
     if (m.groups('year').found) {
       const year = Number(m.groups('year').text()) || context.today.year()
       s = s.year(year)
+    } else if (relativeYear(doc, context)) {
+      s = s.year(relativeYear(doc, context))
     }
     const unit = new Quarter(s, null, context)
     if (unit.d.isValid() === true) {
@@ -59,6 +64,8 @@ const parseYearly = function (doc, context) {
     if (m.groups('year').found) {
       const year = Number(m.groups('year').text()) || context.today.year()
       s = s.year(year)
+    } else if (relativeYear(doc, context)) {
+      s = s.year(relativeYear(doc, context))
     }
     const unit = new Quarter(s, null, context)
     if (unit.d.isValid() === true) {

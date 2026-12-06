@@ -141,7 +141,8 @@ test(here + 'start dates — ' + JSON.stringify({ today: [2016, october, 15], ti
   const context = { today: [2016, october, 15], timezone: 'Canada/Eastern' }
   const rows = [
     ['april fools 2019', [2019, april, 1]],
-    // ['april fools next year', [2017, april, 1]],
+    ['april fools next year', [2017, april, 1]],
+    ['christmas last year', [2015, december, 25]],
   ]
   checkStarts(t, context, rows)
   t.end()
