@@ -227,6 +227,7 @@ const context = {
   dayStart: '8:00am',
   dayEnd: '5:30pm',
   dmy: false, //assume british-format dates, when unclear
+  inclusive: false, // count the last unit of 'in 2 to 4 weeks' or '2 to 4 weeks ago' in full
 }
 
 nlp('in two days').dates(context).get()
