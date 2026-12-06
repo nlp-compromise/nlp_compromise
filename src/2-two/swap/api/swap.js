@@ -7,6 +7,7 @@ const swapNoun = function (m, lemma) {
     str = toPlural(lemma, m.model)
   }
   m.replaceWith(str, { possessives: true })
+  return m
 }
 
 const swapAdverb = function (m, lemma) {
@@ -15,6 +16,7 @@ const swapAdverb = function (m, lemma) {
   if (adv) {
     m.replaceWith(adv)
   }
+  return m
 }
 const swapAdjective = function (m, lemma) {
   const { toComparative, toSuperlative } = m.methods.two.transform.adjective
@@ -27,6 +29,7 @@ const swapAdjective = function (m, lemma) {
   if (str) {
     m.replaceWith(str)
   }
+  return m
 }
 
 const swap = function (from, to, tag) {

@@ -87,3 +87,52 @@ test('swap-adjective', function (t) {
   t.equal(doc.text(), 'he was the quickest', here + 'swap-superlative')
   t.end()
 })
+
+test('swap returns a view', function (t) {
+  let doc = nlp('the cat sat').compute('root')
+  let res = doc.swap('cat', 'dog')
+  t.ok(res && res.isView, here + 'noun returns view')
+  t.equal(res.text(), 'dog', here + 'noun result text')
+  t.equal(doc.text(), 'the dog sat', here + 'noun document text')
+
+  doc = nlp('the cats sat').compute('root')
+  res = doc.swap('cat', 'dog')
+  t.ok(res && res.isView, here + 'plural noun returns view')
+  t.equal(res.text(), 'dogs', here + 'plural noun result text')
+  t.equal(doc.text(), 'the dogs sat', here + 'plural noun document text')
+
+  doc = nlp('the cat sat and the cat ran').compute('root')
+  res = doc.swap('cat', 'dog')
+  t.deepEqual(res.out('array'), ['dog', 'dog'], here + 'two noun matches result')
+  t.equal(doc.text(), 'the dog sat and the dog ran', here + 'two noun matches document text')
+
+  doc = nlp('he ran quickly').compute('root')
+  res = doc.swap('quick', 'slow')
+  t.ok(res && res.isView, here + 'adverb returns view')
+  t.equal(res.text(), 'slowly', here + 'adverb result text')
+  t.equal(doc.text(), 'he ran slowly', here + 'adverb document text')
+
+  doc = nlp('a big house').compute('root')
+  res = doc.swap('big', 'small')
+  t.ok(res && res.isView, here + 'adjective returns view')
+  t.equal(res.text(), 'small', here + 'adjective result text')
+  t.equal(doc.text(), 'a small house', here + 'adjective document text')
+
+  doc = nlp('a bigger house').compute('root')
+  res = doc.swap('big', 'small')
+  t.ok(res && res.isView, here + 'comparative returns view')
+  t.equal(res.text(), 'smaller', here + 'comparative result text')
+  t.equal(doc.text(), 'a smaller house', here + 'comparative document text')
+
+  doc = nlp('the cat sat').compute('root')
+  res = doc.swap('sit', 'stand')
+  t.ok(res && res.isView, here + 'verb returns view')
+  t.equal(res.text(), 'stood', here + 'verb result text')
+  t.equal(doc.text(), 'the cat stood', here + 'verb document text')
+
+  doc = nlp('the cat sat').compute('root')
+  res = doc.swap('bird', 'dog')
+  t.ok(res && res.isView, here + 'no-match returns view')
+  t.equal(doc.text(), 'the cat sat', here + 'no-match document text')
+  t.end()
+})
