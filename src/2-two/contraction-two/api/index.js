@@ -34,9 +34,10 @@ const api = function (View) {
   }
   Contractions.prototype.viewType = 'Contraction'
   // add fn to View
-  View.prototype.contractions = function () {
+  View.prototype.contractions = function (n) {
     const m = this.match('@hasContraction+')
-    return new Contractions(this.document, m.pointer)
+    const selected = m.getNth(n)
+    return new Contractions(selected.document, selected.pointer)
   }
   View.prototype.contract = contract
 }

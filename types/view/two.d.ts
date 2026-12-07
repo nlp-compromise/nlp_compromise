@@ -4,7 +4,7 @@ interface Two extends View {
   /** return any multi-word terms, like "didn't"  */
   contractions: (n?: number) => Contractions
   /** contract words that can combine, like "did not" */
-  contract: () => View
+  contract: () => this
   /** Average measure of tag confidence */
   confidence: () => number
   /** smart-replace root forms */
@@ -14,7 +14,7 @@ interface Two extends View {
 
 interface Contractions extends View {
   /** turn "i've" into "i have" */
-  expand: () => View
+  expand: () => this
 }
 
 export default Two
