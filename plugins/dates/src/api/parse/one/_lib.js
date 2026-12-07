@@ -23,4 +23,21 @@ const knownTimes = {
   'late at night': '11:00pm'
 }
 
-export { knownTimes }
+// 'q1 next year', 'christmas last year' - the year a trailing relative year points at
+const relativeYear = function (doc, context) {
+  const m = doc.match('[<rel>(this|next|last|current)] year$')
+  if (!m.found) {
+    return null
+  }
+  const rel = m.groups('rel').text('reduced')
+  const year = context.today.year()
+  if (rel === 'next') {
+    return year + 1
+  }
+  if (rel === 'last') {
+    return year - 1
+  }
+  return year
+}
+
+export { knownTimes, relativeYear }

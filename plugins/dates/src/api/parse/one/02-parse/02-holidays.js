@@ -1,5 +1,6 @@
 import { Holiday } from '../units/index.js'
 import spacetimeHoliday from 'spacetime-holiday'
+import { relativeYear } from '../_lib.js'
 
 const parseHoliday = function (doc, context) {
   let unit = null
@@ -8,9 +9,12 @@ const parseHoliday = function (doc, context) {
     return null
   }
   let year = context.today.year()
-  const hasYear = m.groups('year').found
+  let hasYear = m.groups('year').found
   if (hasYear) {
     year = Number(m.groups('year').text('reduced')) || year
+  } else if (relativeYear(doc, context)) {
+    year = relativeYear(doc, context)
+    hasYear = true
   }
   // "new year's eve" is listed as 'new years eve'
   const str = m.groups('holiday').text('reduced').replace(/'s\b/g, 's')

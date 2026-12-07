@@ -33,6 +33,8 @@ test(here + 'start dates — ' + JSON.stringify({ today: [2016, february, 11], t
     ['spring', [2016, march, 1]],
     ['spring 2016', [2016, march, 1]],
     ['summer 2016', [2016, june, 1]],
+    ['q1 next year', [2017, january, 1]],
+    ['summer last year', [2015, june, 1]],
     ['next month', [2016, march, 1]],
     ['last month', [2016, january, 1]],
     ['this month', [2016, february, 1]],

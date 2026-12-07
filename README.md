@@ -1,10 +1,9 @@
 <div align="center">
-  <img height="15px" src="https://user-images.githubusercontent.com/399657/68221862-17ceb980-ffb8-11e9-87d4-7b30b6488f16.png"/>
   <div><b>compromise</b></div>
   <div>modest natural language processing</div>
   <div>
     <picture>
-      <img width="300" height="8" alt="image" src="https://github.com/user-attachments/assets/978ebaaa-f8e1-47a8-95df-70af56a362aa" />
+      <img width="300" height="8" alt="image" src="https://github.com/user-attachments/assets/151289be-aed8-475f-9e3c-8764d7934f6a" />
     </picture>
   </div>
   <div align="center">
@@ -101,7 +100,7 @@ if (doc.has('simon says #Verb')) {
 <picture><img height="30px" src="https://user-images.githubusercontent.com/399657/68221862-17ceb980-ffb8-11e9-87d4-7b30b6488f16.png"/></picture>
 <div align="center">
   <picture>
-    <img width="300" height="8" alt="image" src="https://github.com/user-attachments/assets/a8454327-add3-4486-ad7d-c24be50f9d8d" />
+    <img width="300" height="8" alt="image" src="https://github.com/user-attachments/assets/5acafca7-cee3-497b-a807-6050d8b60a9f" />
   </picture>
 </div>
 
@@ -120,7 +119,7 @@ doc.match('the #Adjective of times').text()
 </div>
 <div align="center">
   <picture>
-    <img width="300" height="8" alt="image" src="https://github.com/user-attachments/assets/ba550701-c737-47c1-bbac-7ee7e33c9d08" />
+    <img width="300" height="8" alt="image" src="https://github.com/user-attachments/assets/f7e88210-ff51-434a-8e54-e337362b72e0" />
   </picture>
 </div>
 <!-- spacer -->
@@ -151,7 +150,7 @@ doc.places().json()
 </div>
 <div align="center">
   <picture>
-    <img width="300" height="8" alt="image" src="https://github.com/user-attachments/assets/7e25aaf8-6b2e-417c-aa05-752ffffbfe5d" />
+    <img width="300" height="8" alt="image" src="https://github.com/user-attachments/assets/4f7ad9c6-e205-436a-9bd4-864a883dc317" />
   </picture>
 </div>
 
@@ -179,7 +178,7 @@ doc.text()
 </div>
 <div align="center">
   <picture>
-    <img width="300" height="8" alt="image" src="https://github.com/user-attachments/assets/463e9384-1317-4a6d-8f35-1b4d295429cd" />
+    <img width="300" height="8" alt="image" src="https://github.com/user-attachments/assets/98237a15-04ff-4c45-91b0-aa9750b2ab95" />
   </picture>
 </div>
 <!-- spacer -->
@@ -200,7 +199,7 @@ doc.text()
 
 <div align="center">
   <picture>
-    <img width="300" height="8" alt="image" src="https://github.com/user-attachments/assets/9796e6fc-6fd5-42be-a2f7-b6fd3ec8c419" />
+    <img width="300" height="8" alt="image" src="https://github.com/user-attachments/assets/7d0cbb01-f525-4a77-a69f-9d2732fa9ebf" />
   </picture>
 </div>
 <!-- spacer -->
