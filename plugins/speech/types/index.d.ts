@@ -1,10 +1,15 @@
 import nlp from 'compromise'
 
+/** Options for syllable splitting. */
+export interface SyllablesOptions {
+  normalize?: boolean
+}
+
 export interface SpeechMethods {
-  /** estimate spoken phenomes */
-  syllables(): String[][]
-  /** estimate pronounciation information */
-  soundsLike(): String[][]
+  /** Estimate spoken syllables. */
+  syllables(options?: SyllablesOptions): string[][]
+  /** Estimate pronunciation. */
+  soundsLike(): string[][]
 }
 
 /** extended compromise lib **/
