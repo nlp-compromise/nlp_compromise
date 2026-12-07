@@ -1,3 +1,6 @@
+import type nlp from './one.d.ts'
+import type View from './view/one.d.ts'
+
 export type Document = Term[][]
 
 export type Pointer = [n?: number, start?: number, end?: number, startId?: string, endId?: string]
@@ -90,7 +93,34 @@ export interface Lexicon {
   [key: string]: string
 }
 
-export interface Plugin {
+/** constructable View class handed to plugin api() callbacks */
+export interface PluginView<V = View> {
+  new (...args: any[]): V
+  /** the View's methods, plus any a plugin adds */
+  prototype: V & { [method: string]: any }
+}
+
+/** library internals handed to plugin mutate() callbacks */
+export interface World {
+  methods: { [key: string]: any }
+  model: { [key: string]: any }
+  compute: { [key: string]: any }
+  hooks: string[]
+}
+
+/** the forms extend() reads from a plugin's irregulars */
+export interface IrregularForms {
+  pastTense?: string
+  presentTense?: string
+  gerund?: string
+  comparative?: string
+  superlative?: string
+}
+
+/** notification after replacement terms have been inserted */
+export type ReplaceHook = (change: { oldTerms: Term[]; newTerms: Term[]; document: Document }) => void
+
+export interface Plugin<V = View, N = typeof nlp> {
   methods?: object
   model?: object
   compute?: object
@@ -98,9 +128,14 @@ export interface Plugin {
   tags?: object
   words?: object
   frozen?: { [key: string]: string }
+  /** irregular verb and adjective forms, by infinitive or adjective */
+  irregulars?: { [word: string]: IrregularForms }
+  onReplace?: ReplaceHook | ReplaceHook[]
   lib?: object
-  api?: (fn: (view: any) => {}) => void //should be View
-  mutate?: (fn: (world: object) => {}) => void
+  /** method syntax, so a plugin typed for one build is accepted by the others */
+  api?(View: PluginView<V>): void
+  /** generic for the same reason; nlp is not checked across builds */
+  mutate?: <T extends N = N>(world: World, nlp: T) => void
 }
 
 export interface matchOptions {
