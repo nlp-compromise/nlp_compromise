@@ -39,18 +39,26 @@ const swap = function (from, to, tag) {
   if (tag) {
     m = m.if(tag)
   }
-  if (m.has('#Verb')) {
-    return swapVerb(m, to)
+  if (!m.has('#Verb') && !m.has('#NN') && !m.has('#Adv') && !m.has('#Adj')) {
+    return this
   }
-  if (m.has('#NN')) {
-    return swapNoun(m, to)
-  }
-  if (m.has('#Adv')) {
-    return swapAdverb(m, to)
-  }
-  if (m.has('#Adj')) {
-    return swapAdjective(m, to)
-  }
-  return this
+  const ptrs = []
+  m.forEach(one => {
+    let out = one
+    if (one.has('#Verb')) {
+      out = swapVerb(one, to)
+    } else if (one.has('#NN')) {
+      out = swapNoun(one, to)
+    } else if (one.has('#Adv')) {
+      out = swapAdverb(one, to)
+    } else if (one.has('#Adj')) {
+      out = swapAdjective(one, to)
+    } else {
+      out = one.replaceWith(to)
+    }
+    ptrs.push(...out.fullPointer)
+  })
+  m.ptrs = ptrs
+  return m
 }
 export default swap

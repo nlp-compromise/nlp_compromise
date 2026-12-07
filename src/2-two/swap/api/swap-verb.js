@@ -14,13 +14,16 @@ const matchVerb = function (m, lemma) {
 }
 
 const swapVerb = function (vb, lemma) {
-  let str = lemma
+  const ptrs = []
   vb.forEach(m => {
+    let str = lemma
     if (!m.has('#Inf')) {
       str = matchVerb(m, lemma)
     }
-    m.replaceWith(str)
+    const out = m.replaceWith(str)
+    ptrs.push(...out.fullPointer)
   })
+  vb.ptrs = ptrs
   return vb
 }
 export default swapVerb
