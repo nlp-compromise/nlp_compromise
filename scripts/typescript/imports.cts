@@ -30,6 +30,7 @@ import type Two from 'compromise/view/two'
 import type Three from 'compromise/view/three'
 import type { Nouns } from 'compromise/view/three'
 import type { AdjectiveConjugation, AdverbConjugation, NounConjugation, VerbConjugation } from 'compromise/view/three'
+import type { FractionParse, NounParse, NumberParse, PeopleParse, VerbParse } from 'compromise/view/three'
 
 type Equal<A, B> = (<T>() => T extends A ? 1 : 2) extends
   (<T>() => T extends B ? 1 : 2) ? true : false
@@ -46,12 +47,24 @@ const verbConjugations: VerbConjugation[] = doc.verbs().conjugate()
 const nounConjugations: NounConjugation[] = nouns.conjugate()
 const adjectiveConjugations: AdjectiveConjugation[] = doc.adjectives().conjugate()
 const adverbConjugations: AdverbConjugation[] = doc.adverbs().conjugate()
+const nounParses: NounParse[] = nouns.parse().map(p => p)
+const nounParse: NounParse = nouns.parse()[0]
+const nounParseObjects: object[] = nouns.parse()
+const nounParseAnys: any[] = nouns.parse()
+const numberParses: NumberParse[] = doc.numbers().parse()
+const fractionParses: Array<FractionParse | null> = doc.fractions().parse()
+const peopleParses: PeopleParse[] = doc.people().parse()
+const verbParses: VerbParse[] = doc.verbs().parse().map(p => p)
+const verbParse: VerbParse = doc.verbs().parse()[0]
+const verbParseObjects: object[] = doc.verbs().parse()
+const verbParseAnys: any[] = doc.verbs().parse()
 type TermsResult = Expect<Equal<typeof termList, Term[]>>
 type NounsResult = Expect<Equal<typeof nouns, Nouns>>
 const match: Matchable = one('walks')
 const options: ReplaceWithProps = { case: true }
 doc.match(match).replaceWith('runs', options)
 void [verbConjugations, nounConjugations, adjectiveConjugations, adverbConjugations]
+void [nounParses, nounParse, nounParseObjects, nounParseAnys, numberParses, fractionParses, peopleParses, verbParses, verbParse, verbParseObjects, verbParseAnys]
 
 // @ts-expect-error the public type must preserve its property types
 const invalidTerm: Term = { text: 123 }

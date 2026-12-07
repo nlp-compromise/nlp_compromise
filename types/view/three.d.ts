@@ -95,10 +95,19 @@ export interface NounConjugation {
   Plural?: string
 }
 
+export interface NounParse {
+  determiner: View
+  adjectives: View
+  number: View
+  isPlural: boolean
+  isSubordinate: boolean
+  root: View
+}
+
 // Nouns class
 export interface Nouns extends View {
   /** grab the parsed noun-phrase */
-  parse: (n?: number) => object[]
+  parse: (n?: number) => NounParse[]
   /** return all forms of these nouns */
   conjugate: (n?: number) => NounConjugation[]
   /** return only plural nouns */
@@ -111,9 +120,21 @@ export interface Nouns extends View {
   toSingular: (n?: number | { agree?: boolean }, opts?: { agree?: boolean }) => View
 }
 
+export interface NumberParse {
+  prefix: string
+  num: number | null
+  suffix: string
+  hasComma: boolean
+  unit: string
+  isOrdinal?: boolean
+  isText?: boolean
+  isFraction?: boolean
+  isMoney?: boolean
+}
+
 export interface Numbers extends View {
   /** grab the parsed number */
-  parse: (n?: number) => object[]
+  parse: (n?: number) => NumberParse[]
   /** grab the parsed number */
   get: (n?: number) => number | number[]
   /** grab 'kilos' from `25 kilos' */
@@ -174,7 +195,7 @@ export interface MoneyJson {
   [key: string]: unknown
 }
 
-export interface Money extends Omit<Numbers, 'toOrdinal' | 'toCardinal' | 'toFraction' | 'toPercentage' | 'toDecimal'> {
+export interface Money extends Omit<Numbers, 'parse' | 'toOrdinal' | 'toCardinal' | 'toFraction' | 'toPercentage' | 'toDecimal'> {
   parse: (n?: number) => MoneyValue[]
   get: (n?: number) => number[]
   json: {
@@ -216,9 +237,15 @@ export interface Money extends Omit<Numbers, 'toOrdinal' | 'toCardinal' | 'toFra
   slice: (start: number, end?: number) => this
 }
 
+export interface FractionParse {
+  numerator: number
+  denominator: number
+  decimal?: number
+}
+
 export interface Fractions extends View {
   /** grab the parsed number */
-  parse: (n?: number) => object[]
+  parse: (n?: number) => Array<FractionParse | null>
   /** grab the parsed number */
   get: (n?: number) => number | number[]
   /** convert '1/4' to `0.25` */
@@ -265,9 +292,15 @@ export interface Sentences extends View {
   isStatement: () => View
 }
 
+export interface PeopleParse {
+  firstName: View
+  lastName: View
+  honorific: View
+}
+
 export interface People extends View {
   /** get first/last/middle names */
-  parse: () => object[]
+  parse: (n?: number) => PeopleParse[]
 }
 
 /** conjugated forms of a verb */
@@ -280,10 +313,25 @@ export interface VerbConjugation {
   Participle?: string
 }
 
+export interface VerbParse {
+  root: View
+  prefix: View
+  adverbs: {
+    pre: View
+    post: View
+  }
+  auxiliary: View
+  negative: View
+  phrasal: {
+    verb: View
+    particle: View
+  }
+}
+
 // Verbs class
 export interface Verbs extends View {
   /** grab the parsed verb-phrase */
-  parse: (n?: number) => object[]
+  parse: (n?: number) => VerbParse[]
   /** grab what [doing] the verb */
   subjects: () => View
   /** return the adverbs describing this verb */
