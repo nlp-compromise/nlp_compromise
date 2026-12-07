@@ -14,6 +14,8 @@ export interface DateOptions {
   dayEnd?: string
   /** assume day-month-year format for ambiguous dates, like '01/02/2020' */
   dmy?: boolean
+  /** count the last unit of a range like 'in 2 to 4 weeks' or '2 to 4 weeks ago' in full - defaults to false */
+  inclusive?: boolean
 }
 /** @deprecated - use DateOptions */
 export type dateOptions = DateOptions

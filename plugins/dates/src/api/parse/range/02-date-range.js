@@ -337,6 +337,10 @@ export default [
       const duration = unit.text('implicit')
       start = start.applyShift({ [duration]: min.numbers().get()[0] })
       end = end.applyShift({ [duration]: max.numbers().get()[0] })
+      // 'inclusive' counts the last unit in full - to the day before the next one
+      if (context.inclusive) {
+        end = end.applyShift({ [duration]: 1 }).applyShift({ day: -1 })
+      }
 
       return {
         start: start,
@@ -358,6 +362,10 @@ export default [
       const duration = unit.text('implicit')
       start = start.applyShift({ [duration]: -max.numbers().get()[0] })
       end = end.applyShift({ [duration]: -min.numbers().get()[0] })
+      // 'inclusive' counts the first unit in full - from the day after the one before
+      if (context.inclusive) {
+        start = start.applyShift({ [duration]: -1 }).applyShift({ day: 1 })
+      }
 
       return {
         start: start,
