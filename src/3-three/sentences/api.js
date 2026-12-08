@@ -9,6 +9,9 @@ import toInfinitive from './conjugate/toInfinitive.js'
 
 const api = function (View) {
   class Sentences extends View {
+    parse(n) {
+      return this.getNth(n).map(parse, [])
+    }
     json(opts = {}) {
       return this.map(m => {
         const json = m.toView().json(opts)[0] || {}
