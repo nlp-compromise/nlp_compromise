@@ -26,7 +26,6 @@ const pairs = {
 
 const hasOpen = RegExp('[' + Object.keys(pairs).join('') + ']')
 const hasClosed = RegExp('[' + Object.values(pairs).join('') + ']')
-
 const findEnd = function (terms, i) {
   const have = terms[i].pre.match(hasOpen)[0] || ''
   if (!have || !pairs[have]) {
@@ -42,5 +41,5 @@ const findEnd = function (terms, i) {
 }
 
 const find = findPairs(hasOpen, findEnd)
-const strip = stripPairs(hasOpen, hasClosed)
+const strip = stripPairs(hasOpen, hasClosed, pairs)
 export { find, strip }

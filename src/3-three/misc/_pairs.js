@@ -19,11 +19,17 @@ const findPairs = (hasOpen, findEnd) => doc => {
 }
 
 // remove the opening and closing punctuation from each span
-const stripPairs = (hasOpen, hasClosed) => m => {
+const stripPairs = (hasOpen, hasClosed, pairs) => m => {
   m.docs.forEach(terms => {
-    terms[0].pre = terms[0].pre.replace(hasOpen, '')
     const last = terms[terms.length - 1]
-    last.post = last.post.replace(hasClosed, '')
+    const found = terms[0].pre.match(hasOpen)
+    if (!found) {
+      last.post = last.post.replace(hasClosed, '')
+      return
+    }
+    const open = found[0]
+    terms[0].pre = terms[0].pre.replace(open, '')
+    last.post = last.post.replace(pairs[open], '')
   })
   return m
 }
