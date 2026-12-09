@@ -14,7 +14,7 @@ const api = function (View) {
       return super.text(fmt)
     }
     strip() {
-      strip(this)
+      return strip(this)
     }
   }
   Quotations.prototype.viewType = 'Quotations'
