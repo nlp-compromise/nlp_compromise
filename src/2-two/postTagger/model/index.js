@@ -53,6 +53,8 @@ const infNouns =
 const notIf = '(i|we|they)' //we do not go
 const companySuffix = '(inc|ltd|llc|co|corp|corporation|company|limited)'
 const fractionNoun = '(the|this|that|each|every|last|final|next|#Ord|#Poss)'
+// a 'one' after these is part of a bigger number - twenty one, thousand one
+const numLead = '(#Multiple|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)'
 const singularDet = 'a|an|this|that|each|every|another'
 const afterModal = '#Inf|have|not' // may [be], may [have], may [not]
 const titles =
@@ -588,7 +590,8 @@ const rules = [
   ['[(a|one) #Card?+ #Ord] of', Frac],
 
   // a sixteenth, one twenty fifth (without a following noun) → Fraction
-  ['[(a|one) #Card+? (#Ord && !first && !second)]$', Frac],
+  // (not the end of a bigger number: twenty one millionth)
+  ...['^', `!${numLead} `].map(before => [`${before}[(a|one) #Card+? (#Ord && !first && !second)]$`, Frac]),
   ['(a|one) (half|quarter)$', Frac],
 
   // 3 out of 5 → Fraction
