@@ -1,6 +1,7 @@
 import { findPairs, stripPairs } from '../_pairs.js'
 const hasOpen = /\(/
 const hasClosed = /\)/
+const pairs = { '(': ')' }
 
 const findEnd = function (terms, i) {
   for (; i < terms.length; i += 1) {
@@ -12,5 +13,5 @@ const findEnd = function (terms, i) {
 }
 
 const find = findPairs(hasOpen, findEnd)
-const strip = stripPairs(hasOpen, hasClosed)
+const strip = stripPairs(hasOpen, hasClosed, pairs)
 export { find, strip }
