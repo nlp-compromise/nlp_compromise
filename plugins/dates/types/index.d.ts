@@ -1,11 +1,12 @@
 import nlp from 'compromise'
+import type { ParsableDate } from 'spacetime'
 type View = ReturnType<typeof nlp>
 
 export interface DateOptions {
   /** the timezone to compute dates in, like 'Canada/Eastern' - defaults to the system timezone */
   timezone?: string
-  /** the implicit, or reference moment for 'now' - an iso-string, epoch-number, or Date */
-  today?: string | number | Date | object
+  /** the implicit, or reference moment for 'now' - an iso-string, epoch-number, Date, spacetime object, or any other spacetime input */
+  today?: ParsableDate
   /** the implied duration to use for 'after june 2nd' - defaults to { weeks: 2 } */
   punt?: Record<string, number>
   /** the default start of a day, like '8:00am' */
