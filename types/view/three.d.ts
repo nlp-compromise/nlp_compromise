@@ -1,4 +1,5 @@
 import type View from './two.d.ts'
+import type { NormalizeOptions, NormalizePreset } from './one.d.ts'
 import type { JsonProps, JsonTerm } from '../misc.d.ts'
 
 interface Three extends View {
@@ -9,7 +10,7 @@ interface Three extends View {
   chunks: () => View
 
   /** clean-up the document, in various ways */
-  normalize: (options?: string | object) => View
+  normalize: (options?: NormalizePreset | NormalizeOptions) => View
 
   /** remove any people, places, and organizations */
   redact: (opts?: object, blockStr?: string, keepTags?: boolean) => View
