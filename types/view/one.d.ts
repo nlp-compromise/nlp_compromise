@@ -10,6 +10,8 @@ import type {
   Term,
   Net,
   ParsedMatch,
+  TextFormat,
+  TextOptions,
 } from '../misc.d.ts'
 
 export type Matchable = string | View | Net | ParsedMatch
@@ -233,7 +235,11 @@ declare class View {
 
   // Output
   /** return the document as text */
-  text: (options?: string | object) => string
+  text: {
+    (options?: TextFormat | (string & {})): string
+    (options: TextOptions): string
+    (options?: string | TextOptions): string
+  }
   /** pull out desired metadata from the document (pass a row type, or assign to one, to describe option or plugin keys; it is not checked) */
   json: {
     <T extends object = JsonResult>(options?: JsonProps | string): T[]

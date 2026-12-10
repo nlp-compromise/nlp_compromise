@@ -11,6 +11,28 @@ export type outMethods =
 
 export type Groups = object
 
+/** named formats accepted by View.text() */
+export type TextFormat = 'text' | 'normal' | 'machine' | 'root' | 'implicit' | 'clean' | 'reduced'
+
+export interface TextOptions {
+  /** term property to render */
+  form?: 'text' | 'normal' | 'machine' | 'root' | 'implicit' | (string & {})
+  /** 'some' normalizes whitespace around terms */
+  whitespace?: 'some' | (string & {})
+  /** 'some' normalizes punctuation around terms */
+  punctuation?: 'some' | (string & {})
+  /** preserve leading and trailing whitespace */
+  keepSpace?: boolean
+  /** preserve punctuation around terms */
+  keepPunct?: boolean
+  /** preserve punctuation at the start and end of the view */
+  keepEndPunct?: boolean
+  /** lowercase the rendered text */
+  lowerCase?: boolean
+  /** trim the rendered text */
+  cleanWhitespace?: boolean
+}
+
 export interface Term {
   text: string
   pre: string
