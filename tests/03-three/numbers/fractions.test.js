@@ -206,3 +206,22 @@ test('compound ordinal before of is not a fraction', function (t) {
   t.equal(nlp('three fifths of the vote').numbers().get()[0], 0.6, here + 'three fifths')
   t.end()
 })
+
+test('ordinal at the end of a bigger number is not a fraction', function (t) {
+  const arr = [
+    ['she was the twenty-one millionth', 21000000],
+    ['our team placed forty one thousand two hundred fifth', 41205],
+    ['four thousand one hundred ninth', 4109],
+  ]
+  arr.forEach(a => {
+    const doc = nlp(a[0])
+    t.equal(doc.numbers().get()[0], a[1], here + a[0])
+    t.equal(doc.fractions().found, false, here + 'no fraction - ' + a[0])
+  })
+  const doc = nlp('twenty one millionth')
+  doc.numbers().toNumber()
+  t.equal(doc.text(), '21000000th', here + 'toNumber')
+  // a lone 'one' is still a fraction
+  t.equal(nlp('one twenty fifth').numbers().get()[0], 0.04, here + 'one twenty fifth')
+  t.end()
+})
