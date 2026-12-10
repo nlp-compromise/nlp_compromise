@@ -177,10 +177,36 @@ export interface Match {
   freeze?: boolean
 }
 
+export interface CompiledMatch extends Match {
+  regs: object[]
+  fixed?: boolean
+  checkFirst: boolean
+  startTerm: object | null
+  endTerm: object | null
+  needs: string[]
+  wants: string[]
+  minWant: number
+  minWords: number
+  minLength?: number
+  ifNo?: string[]
+  notIf?: object[]
+}
+
 export interface Net {
-  hooks: object
-  always?: any
-  isNet: boolean
+  hooks: { [key: string]: CompiledMatch[] | undefined }
+  hookOrder?: { [key: string]: number | undefined }
+  index?: {
+    [key: string]: {
+      rule: CompiledMatch
+      order: number
+      rank: number
+      earlier: string[]
+      needs?: string[]
+      single?: boolean
+    }[] | undefined
+  }
+  always: CompiledMatch[]
+  isNet: true
 }
 
 export type ParsedMatch = object[]
