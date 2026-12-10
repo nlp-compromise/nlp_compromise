@@ -32,6 +32,44 @@ export interface ReplaceWithProps {
   tags?: boolean
 }
 
+export type NormalizePreset = 'light' | 'medium' | 'heavy'
+
+/** normalize steps to run; a listed key runs even when its value is false */
+export interface NormalizeOptions {
+  /** remove letter casing */
+  case?: boolean
+  /** convert unicode characters to ascii */
+  unicode?: boolean
+  /** standardize spaces and line breaks */
+  whitespace?: boolean
+  /** remove non-sentence punctuation */
+  punctuation?: boolean
+  /** expand contractions */
+  contractions?: boolean
+  /** remove emoji */
+  emoji?: boolean
+  /** remove honorifics */
+  honorifics?: boolean
+  /** remove adverbs */
+  adverbs?: boolean
+  /** convert nouns to singular form */
+  nouns?: boolean
+  /** convert verbs to infinitive form */
+  verbs?: boolean
+  /** convert written numbers to numeric form */
+  numbers?: boolean
+  /** remove leading bullet characters */
+  debullet?: boolean
+  /** remove periods from acronyms */
+  acronyms?: boolean
+  /** remove parentheses */
+  parentheses?: boolean
+  /** remove possessive suffixes */
+  possessives?: boolean
+  /** remove quotation marks */
+  quotations?: boolean
+}
+
 type Falsy = '' | 0 | 0n | false | null | undefined
 /** what .map() returns when there are no matches: a truthy emptyResult, or an empty view */
 type MapEmpty<E> = Exclude<E, Falsy> | ([Extract<Falsy, E>] extends [never] ? never : View)
@@ -205,7 +243,7 @@ declare class View {
   /**re-arrange the order of the matches (in place) */
   sort: (method?: string | Function) => View
   /**cleanup various aspects of the words*/
-  normalize: (options?: object) => View
+  normalize: (options?: NormalizePreset | NormalizeOptions) => View
 
   // Whitespace
   /** return the text before the first match */
