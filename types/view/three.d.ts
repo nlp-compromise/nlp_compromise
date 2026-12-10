@@ -4,6 +4,8 @@ import type { JsonProps, JsonTerm } from '../misc.d.ts'
 
 interface Three extends View {
   // Selections
+  /** return any multi-word terms, like "didn't"  */
+  contractions: (n?: number) => Contractions
   /** split-up results into multi-term phrases */
   clauses: (n?: number) => View
   /** split-up noun-phrase and verb-phrases */
@@ -88,6 +90,11 @@ interface Three extends View {
   organizations: (n?: number) => View
   /** return people, places, and organizations */
   topics: (n?: number) => View
+}
+
+interface Contractions extends Three {
+  /** turn "i've" into "i have" */
+  expand: () => this
 }
 
 /** conjugated forms of a noun */
