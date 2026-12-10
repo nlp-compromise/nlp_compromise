@@ -12,7 +12,7 @@ interface Two extends View {
 }
 
 
-interface Contractions extends View {
+interface Contractions extends Two {
   /** turn "i've" into "i have" */
   expand: () => this
 }
