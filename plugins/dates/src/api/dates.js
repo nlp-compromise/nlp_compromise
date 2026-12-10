@@ -2,8 +2,18 @@ import find from './find/index.js'
 import parseDates from './parse/index.js'
 import toJSON from './toJSON.js'
 import arithmetic from './arithmetic/index.js'
+import spacetime from 'spacetime'
 
 const quickDate = function (view, str) {
+  // keep year-sized numbers on the existing parser
+  if (typeof str === 'number' && Number.isFinite(str) && Math.abs(str) >= 10000) {
+    let timezone = view.opts && view.opts.timezone
+    if (timezone === false) {
+      timezone = 'UTC'
+    }
+    const d = spacetime(str, timezone)
+    return d.isValid() ? d : null
+  }
   const tmp = view.fromText(str)
   const found = parseDates(tmp, view.opts)[0]
   if (!found || !found.start || !found.start.d) {
