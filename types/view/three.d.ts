@@ -96,12 +96,12 @@ export interface NounConjugation {
 }
 
 export interface NounParse {
-  determiner: View
-  adjectives: View
-  number: View
+  determiner: Three
+  adjectives: Three
+  number: Numbers & Three
   isPlural: boolean
   isSubordinate: boolean
-  root: View
+  root: Three
 }
 
 // Nouns class
@@ -266,10 +266,19 @@ export interface Fractions extends View {
   slice: (start: number, end?: number) => this
 }
 
+export interface SentenceParse {
+  subj: Three
+  verb: Three
+  pred: Three
+  grammar: {
+    tense: 'PastTense' | 'PresentTense' | 'FutureTense' | null
+  }
+}
+
 // Sentences class
 export interface Sentences extends View {
   /** grab the parsed sentence */
-  parse: (n?: number) => object[]
+  parse: (n?: number) => SentenceParse[]
   /** 'will go' → 'went' */
   toPastTense: () => View
   /** 'walked' → 'walks' */
@@ -293,9 +302,9 @@ export interface Sentences extends View {
 }
 
 export interface PeopleParse {
-  firstName: View
-  lastName: View
-  honorific: View
+  firstName: Three
+  lastName: Three
+  honorific: Three
 }
 
 export interface People extends View {
@@ -314,17 +323,17 @@ export interface VerbConjugation {
 }
 
 export interface VerbParse {
-  root: View
-  prefix: View
+  root: Three
+  prefix: Three
   adverbs: {
-    pre: View
-    post: View
+    pre: Three
+    post: Three
   }
-  auxiliary: View
-  negative: View
+  auxiliary: Three
+  negative: Three
   phrasal: {
-    verb: View
-    particle: View
+    verb: Three
+    particle: Three
   }
 }
 
