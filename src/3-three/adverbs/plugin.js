@@ -18,10 +18,10 @@ const api = function (View) {
         }
       }, [])
     }
-    json(opts = {}) {
+    json(n) {
       const fromAdverb = this.methods.two.transform.adjective.fromAdverb
-      opts.normal = true
-      return this.map(m => {
+      const opts = Object.assign({}, typeof n === 'object' ? n : {}, { normal: true })
+      return this.getNth(n).map(m => {
         const json = m.toView().json(opts)[0] || {}
         json.adverb = {
           adjective: fromAdverb(json.normal)

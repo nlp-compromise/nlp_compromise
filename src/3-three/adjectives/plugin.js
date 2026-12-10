@@ -29,9 +29,9 @@ const forms = function (root, adj) {
 const api = function (View) {
 
   class Adjectives extends View {
-    json(opts = {}) {
-      opts.normal = true
-      return this.map(m => {
+    json(n) {
+      const opts = Object.assign({}, typeof n === 'object' ? n : {}, { normal: true })
+      return this.getNth(n).map(m => {
         const json = m.toView().json(opts)[0] || {}
         json.adjective = forms(toRoot(m), m)
         return json
