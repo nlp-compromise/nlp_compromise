@@ -110,6 +110,19 @@ const parseTime = function (doc, context) {
   if (Object.hasOwn(hardCoded, timeStr)) {
     return { result: hardCoded[timeStr], m: time }
   }
+  // commas are removed from reduced text, so read this clock shape from raw text
+  const commaTime = time.text().match(/^([0-9]{1,2}),([0-9]{2}) ?(am|pm)$/i)
+  if (commaTime) {
+    const hour = Number(commaTime[1])
+    const minute = Number(commaTime[2])
+    if (hour >= 1 && hour <= 12 && minute <= 59) {
+      s = s.hour(hour)
+      s = s.startOf('hour')
+      s = s.minute(minute)
+      s = s.ampm(commaTime[3].toLowerCase())
+      return { result: s.time(), m: time }
+    }
+  }
   if (isImpossible(timeStr)) {
     return { result: null, m: time, invalid: true }
   }
