@@ -37,6 +37,11 @@ export type ReplaceCallback = {
   callback(match: View, index: number): string | View | void
 }['callback']
 
+/** compare two matches for sort(), like an Array.prototype.sort() comparator */
+export type SortCallback = {
+  callback(a: View, b: View): number
+}['callback']
+
 export type NormalizePreset = 'light' | 'medium' | 'heavy'
 
 /** normalize steps to run; a listed key runs even when its value is false */
@@ -246,7 +251,7 @@ declare class View {
   /**reverse the order of the matches, but not the words */
   reverse: () => View
   /**re-arrange the order of the matches (in place) */
-  sort: (method?: string | Function) => View
+  sort: (method?: string | SortCallback) => View
   /**cleanup various aspects of the words*/
   normalize: (options?: NormalizePreset | NormalizeOptions) => View
 
