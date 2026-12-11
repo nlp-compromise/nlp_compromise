@@ -175,9 +175,15 @@ export interface Match {
   group?: string | number
   reason?: string
   freeze?: boolean
+  /** Skip the rule in any sentence that has one of these words, #Tags or %Switches%. */
+  ifNo?: string | string[]
+  /** Drop a result that contains this match. */
+  notIf?: string
+  /** Only tag when the new tag does not conflict with the terms' current tags. */
+  safe?: boolean
 }
 
-export interface CompiledMatch extends Match {
+export interface CompiledMatch extends Omit<Match, 'notIf'> {
   regs: object[]
   fixed?: boolean
   checkFirst: boolean
