@@ -14,6 +14,9 @@ interface Three extends View {
   /** clean-up the document, in various ways */
   normalize: (options?: NormalizePreset | NormalizeOptions) => View
 
+  /** smart-replace root forms */
+  swap: (fromLemma: string, toLemma: string, guardTag?: string) => Three
+
   /** remove any people, places, and organizations */
   redact: (opts?: object, blockStr?: string, keepTags?: boolean) => View
 
