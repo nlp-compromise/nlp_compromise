@@ -8,7 +8,7 @@ interface Two extends View {
   /** Average measure of tag confidence */
   confidence: () => number
   /** smart-replace root forms */
-  swap: (fromLemma: string, toLemma: string, guardTag?: string) => View
+  swap: (fromLemma: string, toLemma: string, guardTag?: string) => Two
 }
 
 
