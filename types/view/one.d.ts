@@ -32,6 +32,11 @@ export interface ReplaceWithProps {
   tags?: boolean
 }
 
+/** create replacement content for each individual match */
+export type ReplaceCallback = {
+  callback(match: View, index: number): string | View | void
+}['callback']
+
 export type NormalizePreset = 'light' | 'medium' | 'heavy'
 
 /** normalize steps to run; a listed key runs even when its value is false */
@@ -232,9 +237,9 @@ declare class View {
   /** alias for .remove() */
   delete: (match?: Matchable | AgreeOptions, opts?: AgreeOptions) => View
   /** search and replace match with new content */
-  replace: (from: string | View, to?: string | Function, keep?: object) => View
+  replace: (from: string | View, to?: string | View | ReplaceCallback, keep?: ReplaceWithProps | boolean) => View
   /** substitute-in new content */
-  replaceWith: (to: string | Function, keep?: ReplaceWithProps | boolean) => View
+  replaceWith: (to: string | View | ReplaceCallback, keep?: ReplaceWithProps | boolean) => View
 
   /** remove any duplicate matches */
   unique: () => View
